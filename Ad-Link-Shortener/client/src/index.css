@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Outfit', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+
+  /* Vibrant Purple/Blue Theme */
+  --background: 240 20% 98%;
+  --foreground: 240 10% 4%;
+  
+  --primary: 250 80% 55%;
+  --primary-foreground: 0 0% 100%;
+  
+  --secondary: 240 20% 94%;
+  --secondary-foreground: 240 10% 10%;
+  
+  --muted: 240 10% 94%;
+  --muted-foreground: 240 5% 45%;
+  
+  --accent: 320 80% 55%;
+  --accent-foreground: 0 0% 100%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  
+  --border: 240 10% 90%;
+  --input: 240 10% 90%;
+  --ring: 250 80% 55%;
+  
+  --radius: 1rem;
+}
+
+.dark {
+  --background: 240 10% 4%;
+  --foreground: 240 20% 98%;
+  
+  --primary: 250 80% 65%;
+  --primary-foreground: 240 10% 4%;
+  
+  --secondary: 240 10% 12%;
+  --secondary-foreground: 240 20% 98%;
+  
+  --muted: 240 10% 12%;
+  --muted-foreground: 240 5% 65%;
+  
+  --accent: 320 80% 65%;
+  --accent-foreground: 240 10% 4%;
+  
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 240 20% 98%;
+  
+  --border: 240 10% 16%;
+  --input: 240 10% 16%;
+  --ring: 250 80% 65%;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent;
+  }
+  
+  .glass-card {
+    @apply bg-white/80 dark:bg-black/80 backdrop-blur-xl border border-white/20 shadow-xl;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
